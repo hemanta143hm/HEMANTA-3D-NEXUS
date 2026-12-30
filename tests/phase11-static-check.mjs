@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const root = 'app/src/main/assets/studio';
+const engine = fs.readFileSync(`${root}/js/engine.js`, 'utf8');
+const app = fs.readFileSync(`${root}/js/app.js`, 'utf8');
+const html = fs.readFileSync(`${root}/index.html`, 'utf8');
+const css = fs.readFileSync(`${root}/css/style.css`, 'utf8');
+for (const token of ['MeshPhysicalMaterial', 'setSelectedTexture', 'clearSelectedTexture', 'setTextureRepeat', 'textureSources', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) assert.ok(engine.includes(token), `engine missing ${token}`);
+for (const token of ['PBR Texture Maps', 'Ambient Occlusion', 'textureFileInput', 'readAsDataURL', 'setSelectedTexture']) assert.ok(app.includes(token), `app missing ${token}`);
+assert.ok(html.includes('id="textureFileInput"'), 'texture file picker missing');
+assert.ok(css.includes('.nexus-texture-grid'), 'texture controls CSS missing');
+console.log('Phase 11 static integration checks passed (15 assertions).');

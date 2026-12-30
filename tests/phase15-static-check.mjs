@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const root = new URL('../app/src/main/assets/studio/', import.meta.url);
+const engine = fs.readFileSync(new URL('js/engine.js', root), 'utf8');
+const app = fs.readFileSync(new URL('js/app.js', root), 'utf8');
+const css = fs.readFileSync(new URL('css/style.css', root), 'utf8');
+for (const token of ['function addModifier','function updateModifier','function removeModifier','function applyModifierStack','function rebuildModifierStack','subdivideGeometry','mirrorGeometry','data.modifiers','data.modifierBase']) assert.ok(engine.includes(token), `missing engine feature: ${token}`);
+for (const token of ['Modifier Stack','Apply Modifier Stack','nexus:modifiers','addModifier','updateModifier','removeModifier']) assert.ok(app.includes(token), `missing UI integration: ${token}`);
+for (const token of ['nexus-modifier-card','nexus-modifier-add','nexus-apply-modifiers']) assert.ok(css.includes(token), `missing modifier styling: ${token}`);
+console.log('Phase 15 static assertions passed.');

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101116">
+<title>HEMANTA 3D NEXUS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+<!-- TOP APPLICATION BAR -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">N</div>
+    <div>
+      <strong>HEMANTA</strong>
+      <small>3D NEXUS</small>
+    </div>
+  </div>
+
+  <button class="mobile-menu" id="mobileMenu">☰</button>
+
+  <nav class="top-menu" id="topMenu">
+    <button data-menu="File">File</button>
+    <button data-menu="Edit">Edit</button>
+    <button data-menu="Add">Add</button>
+    <button data-menu="Object">Object</button>
+    <button data-menu="View">View</button>
+    <button data-menu="Render">Render</button>
+  </nav>
+
+  <div class="top-actions">
+    <span class="save-status" id="saveStatus">Ready</span>
+    <button class="top-btn" id="saveProjectBtn">Save</button>
+    <button class="top-btn primary" id="renderBtn">Render</button>
+  </div>
+</header>
+
+<!-- HOME SCREEN -->
+<main id="homeScreen" class="screen active">
+
+  <section class="welcome">
+    <div>
+      <span class="eyebrow">CREATIVE 3D WORKSPACE</span>
+      <h1>Welcome to <span>3D NEXUS</span></h1>
+      <p>Create 3D worlds, characters, animations and cinematic scenes.</p>
+    </div>
+    <div class="welcome-mark">NEXUS</div>
+  </section>
+
+  <section class="home-actions">
+    <button class="action-card" id="newProjectBtn">
+      <span class="action-icon">＋</span>
+      <strong>New Project</strong>
+      <small>Start a new 3D project</small>
+    </button>
+
+    <button class="action-card" id="openProjectBtn">
+      <span class="action-icon">▣</span>
+      <strong>Open Project</strong>
+      <small>Continue your work</small>
+    </button>
+
+    <button class="action-card" id="importHomeBtn">
+      <span class="action-icon">⇧</span>
+      <strong>Import Model</strong>
+      <small>Import GLB / GLTF files</small>
+    </button>
+  </section>
+
+  <section class="home-section">
+    <div class="section-heading">
+      <h2>Workspace</h2>
+      <span>YOUR CREATIVE TOOLS</span>
+    </div>
+
+    <div class="workspace-grid">
+      <button class="workspace-card" data-page="editor">
+        <span>◈</span><strong>3D Editor</strong>
+        <small>Model and create scenes</small>
+      </button>
+
+      <button class="workspace-card" data-page="characters">
+        <span>♟</span><strong>Character Library</strong>
+        <small>Manage 3D characters</small>
+      </button>
+
+      <button class="workspace-card" data-page="assets">
+        <span>▧</span><strong>Asset Library</strong>
+        <small>Objects and materials</small>
+      </button>
+
+      <button class="workspace-card" data-page="gallery">
+        <span>▣</span><strong>Render Gallery</strong>
+        <small>Your rendered creations</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-heading">
+      <h2>Recent Projects</h2>
+      <span id="recentCount">0 PROJECTS</span>
+    </div>
+    <div id="recentProjects" class="recent-projects">
+      <div class="empty-state">
+        <span>▱</span>
+        <strong>No projects yet</strong>
+        <small>Create your first 3D project to get started.</small>
+      </div>
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    HEMANTA 3D NEXUS <span>•</span> CREATIVE WITHOUT LIMITS
+  </footer>
+</main>
+
+<!-- MAIN EDITOR -->
+<main id="editorScreen" class="screen editor-screen">
+
+  <div class="editor-heading">
+    <div>
+      <button class="back-btn" id="backHomeBtn">← Home</button>
+      <strong id="projectTitle">Untitled Project</strong>
+    </div>
+    <span id="editorMode">OBJECT MODE</span>
+  </div>
+
+  <div class="editor-layout">
+
+    <!-- LEFT TOOLBAR -->
+    <aside class="left-toolbar" id="leftToolbar">
+      <button class="tool active" data-tool="select" title="Select">↖</button>
+      <button class="tool" data-tool="move" title="Move">✥</button>
+      <button class="tool" data-tool="rotate" title="Rotate">⟳</button>
+      <button class="tool" data-tool="scale" title="Scale">⤢</button>
+      <div class="tool-separator"></div>
+      <button class="tool" data-tool="add" title="Add Cube">＋</button>
+      <button class="tool" data-tool="transform" title="Frame Selected">◇</button>
+      <button class="tool" data-tool="camera" title="Camera Navigation">▣</button>
+      <div class="tool-separator"></div>
+      <button class="tool primitive-tool" data-primitive="Cube" title="Add Cube">C</button>
+      <button class="tool primitive-tool" data-primitive="Sphere" title="Add Sphere">S</button>
+      <button class="tool primitive-tool" data-primitive="Cylinder" title="Add Cylinder">Y</button>
+      <button class="tool primitive-tool" data-primitive="Cone" title="Add Cone">N</button>
+      <button class="tool primitive-tool" data-primitive="Torus" title="Add Torus">T</button>
+      <button class="tool primitive-tool" data-primitive="Plane" title="Add Plane">P</button>
+    </aside>
+
+    <!-- VIEWPORT AREA -->
+    <section class="viewport-area">
+
+      <div class="viewport-toolbar">
+        <div class="viewport-actions">
+          <button id="viewPerspective">Perspective</button>
+          <button id="viewCamera">Front</button>
+          <button id="viewportGrid">Grid</button>
+          <button id="frameSelected">Frame</button>
+          <button id="importModelBtn">Import GLB</button>
+          <button id="undoAction" title="Undo (Ctrl+Z)">↶</button>
+          <button id="redoAction" title="Redo (Ctrl+Y)">↷</button>
+        </div>
+        <div>
+          <button id="viewportMaximize">⛶</button>
+        </div>
+      </div>
+
+      <div class="modeling-bar" id="modelingBar" aria-label="Modeling tools">
+        <div class="mode-switch" role="group" aria-label="Editor mode">
+          <button id="objectModeBtn" class="mode-btn active" type="button">Object</button>
+          <button id="editModeBtn" class="mode-btn" type="button">Edit</button>
+        </div>
+        <span class="modeling-divider"></span>
+        <button class="mode-btn selection-mode active" data-selection-mode="vertex" type="button" title="Vertex selection">Vertex</button>
+        <button class="mode-btn selection-mode" data-selection-mode="edge" type="button" title="Edge selection">Edge</button>
+        <button class="mode-btn selection-mode" data-selection-mode="face" type="button" title="Face selection">Face</button>
+        <span class="modeling-divider"></span>
+        <button class="mode-btn" id="extrudeFaceBtn" type="button" disabled>Extrude</button>
+        <button class="mode-btn" id="insetFaceBtn" type="button" disabled>Inset</button>
+        <button class="mode-btn" id="subdivideMeshBtn" type="button" disabled>Subdivide</button>
+        <button class="mode-btn" id="mirrorMeshBtn" type="button" disabled>Mirror X</button>
+        <button class="mode-btn" id="smoothMeshBtn" type="button">Smooth</button>
+        <button class="mode-btn" id="flatMeshBtn" type="button">Flat</button>
+        <button class="mode-btn" id="snapToggleBtn" type="button" aria-pressed="false">Snap: Off</button>
+        <button class="mode-btn" id="applyTransformBtn" type="button">Apply Transform</button>
+      </div>
+
+      <div class="viewport" id="mainViewport">
+        <div class="viewport-grid"></div>
+
+        <div class="axis-indicator">
+          <span class="axis-x">X</span>
+          <span class="axis-y">Y</span>
+          <span class="axis-z">Z</span>
+        </div>
+
+        <div class="viewport-center">
+          <div class="viewport-logo">N</div>
+          <strong>3D VIEWPORT</strong>
+          <small>3D Engine will be connected in Phase 2</small>
+        </div>
+
+        <div class="viewport-bottom">
+          <span>USER PERSPECTIVE</span>
+          <span>16:9 VIEWPORT</span>
+        </div>
+      </div>
+
+      <div class="viewport-footer">
+        <span id="objectCount">0 Objects</span>
+        <span>3D NEXUS WORKSPACE</span>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SIDE PANEL -->
+    <aside class="right-panel" id="rightPanel">
+
+      <div class="panel-tabs">
+        <button class="panel-tab active" data-panel="outliner">Outliner</button>
+        <button class="panel-tab" data-panel="properties">Properties</button>
+        <button class="panel-tab" data-panel="assets">Assets</button>
+        <button class="panel-tab" data-panel="fx">Render FX</button>
+        <button class="panel-tab" data-panel="render">Render Studio</button>
+      </div>
+
+      <div class="panel-content active" id="outlinerPanel">
+        <h3>Scene Collection</h3>
+        <div class="nexus-collection-toolbar">
+          <select id="activeCollectionSelect" aria-label="Active collection"></select>
+          <button id="addCollectionBtn" type="button" title="Add collection">＋</button>
+          <button id="renameCollectionBtn" type="button" title="Rename collection">✎</button>
+          <button id="deleteCollectionBtn" type="button" title="Delete collection">−</button>
+          <button id="moveToCollectionBtn" type="button" title="Move selected object here">↳</button>
+        </div>
+        <div id="sceneObjects">
+          <div class="outliner-empty">No objects in scene</div>
+        </div>
+      </div>
+
+      <div class="panel-content" id="propertiesPanel">
+        <h3>Properties</h3>
+        <div class="property-empty">Select an object to view its properties.</div>
+      </div>
+
+      <div class="panel-content" id="assetsPanel">
+        <h3>Asset Browser</h3>
+        <p class="nexus-panel-hint">Add starter meshes or apply material presets to the selected object.</p>
+        <div class="nexus-asset-section"><strong>Primitives</strong>
+          <div class="nexus-asset-grid">
+            <button data-asset-primitive="Cube">▧<small>Cube</small></button>
+            <button data-asset-primitive="Sphere">●<small>Sphere</small></button>
+            <button data-asset-primitive="Cylinder">⬭<small>Cylinder</small></button>
+            <button data-asset-primitive="Cone">▲<small>Cone</small></button>
+            <button data-asset-primitive="Torus">◎<small>Torus</small></button>
+            <button data-asset-primitive="Plane">▱<small>Plane</small></button>
+          </div>
+        </div>
+        <div class="nexus-asset-section"><strong>Material Presets</strong>
+          <div class="nexus-material-grid">
+            <button data-material-preset="clay"><i class="swatch clay"></i>Clay</button>
+            <button data-material-preset="metal"><i class="swatch metal"></i>Metal</button>
+            <button data-material-preset="gold"><i class="swatch gold"></i>Gold</button>
+            <button data-material-preset="plastic"><i class="swatch plastic"></i>Plastic</button>
+            <button data-material-preset="rubber"><i class="swatch rubber"></i>Rubber</button>
+            <button data-material-preset="ice"><i class="swatch glass"></i>Ice</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-content" id="renderPanel">
+        <h3>Advanced Render Studio</h3>
+        <p class="nexus-panel-hint">High-resolution still output with supported WebGL multisample anti-aliasing. GPU limits are applied automatically.</p>
+        <label class="scene-setting-label"><span>Output Resolution</span><select id="renderResolution"><option value="1280x720">HD · 1280 × 720</option><option value="1920x1080" selected>Full HD · 1920 × 1080</option><option value="2560x1440">QHD · 2560 × 1440</option><option value="3840x2160">4K · 3840 × 2160</option></select></label>
+        <label class="scene-setting-label"><span>Anti-aliasing Samples</span><select id="renderSamples"><option value="0">Off</option><option value="2">2× MSAA</option><option value="4" selected>4× MSAA</option><option value="8">8× MSAA</option></select></label>
+        <label class="scene-setting-toggle"><input id="renderTransparent" type="checkbox"> Transparent output (where supported)</label>
+        <div class="nexus-render-summary" id="renderSummary">1920 × 1080 · 4× MSAA</div>
+        <button id="renderHighQualityBtn" class="nexus-render-primary" type="button">Render High-Resolution PNG</button>
+        <section class="nexus-animation-render" aria-label="Animation render queue">
+          <h4>Animation Render Queue</h4>
+          <div class="nexus-animation-range">
+            <label>Start frame<input id="animationRenderStart" type="number" min="1" max="120" value="1"></label>
+            <label>End frame<input id="animationRenderEnd" type="number" min="1" max="120" value="24"></label>
+            <label>FPS<input id="animationRenderFps" type="number" min="1" max="60" value="24"></label>
+          </div>
+          <p class="nexus-panel-hint">Export up to 12 PNG frames as one ZIP, or capture the full range as a real-time WebM video.</p>
+          <button id="renderFrameSequenceBtn" class="nexus-render-secondary" type="button">Render PNG Frame Sequence (ZIP)</button>
+          <button id="renderAnimationVideoBtn" class="nexus-render-secondary" type="button">Record Animation Video (WebM)</button>
+          <button id="cancelAnimationRenderBtn" class="nexus-render-cancel" type="button" disabled>Cancel Queue</button>
+          <div class="nexus-animation-progress-track"><div id="animationRenderProgressBar"></div></div>
+          <div class="nexus-render-progress" id="animationRenderStatus" role="status" aria-live="polite">Animation queue idle</div>
+        </section>
+        <div class="nexus-render-progress" id="renderProgress" role="status" aria-live="polite">Ready to render</div>
+        <p class="nexus-panel-hint">This is a high-resolution raster renderer with MSAA, not a path tracer. Render size is capped for device memory safety. Unsupported MSAA falls back to standard rendering.</p>
+      </div>
+
+      <div class="panel-content" id="fxPanel">
+        <h3>Cinematic Render FX</h3>
+        <p class="nexus-panel-hint">Real-time viewport effects. Keep effects subtle for smoother mobile performance.</p>
+        <label class="scene-setting-toggle"><input id="fxEnabled" type="checkbox" checked> Enable post-processing</label>
+        <label class="scene-setting-label"><span>Bloom</span><input id="fxBloom" type="range" min="0" max="1.5" step="0.01" value="0.12"><output>0.12</output></label>
+        <label class="scene-setting-label"><span>Vignette</span><input id="fxVignette" type="range" min="0" max="1" step="0.01" value="0.18"><output>0.18</output></label>
+        <label class="scene-setting-label"><span>Saturation</span><input id="fxSaturation" type="range" min="0" max="2" step="0.01" value="1.04"><output>1.04</output></label>
+        <label class="scene-setting-label"><span>Contrast</span><input id="fxContrast" type="range" min="0.5" max="1.8" step="0.01" value="1.03"><output>1.03</output></label>
+        <label class="scene-setting-label"><span>Brightness</span><input id="fxBrightness" type="range" min="0.5" max="1.8" step="0.01" value="1"><output>1.00</output></label>
+        <label class="scene-setting-label"><span>Chromatic</span><input id="fxChromatic" type="range" min="0" max="1" step="0.01" value="0"><output>0.00</output></label>
+        <label class="scene-setting-label"><span>Film Grain</span><input id="fxGrain" type="range" min="0" max="1" step="0.01" value="0"><output>0.00</output></label>
+        <div class="nexus-fx-actions"><button id="fxReset" type="button">Reset FX</button><button id="fxCinematic" type="button">Cinematic preset</button></div>
+        <p class="nexus-panel-hint">Bloom is a lightweight screen-space glow approximation. Depth of field, motion blur and path-traced effects are not included in this phase.</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- TIMELINE -->
+  <section class="timeline-panel">
+
+    <div class="timeline-header">
+      <strong>Timeline</strong>
+      <div class="timeline-controls">
+        <button id="goStart" title="Go to start">|◀</button>
+        <button id="previousKeyframe" title="Previous keyframe">◆◀</button>
+        <button id="playAnimation" title="Play / pause">▶</button>
+        <button id="nextKeyframe" title="Next keyframe">▶◆</button>
+        <button id="goEnd" title="Go to end">▶|</button>
+        <span id="currentFrame">Frame 1</span>
+      </div>
+      <div class="animation-actions">
+        <button id="insertKeyframe" type="button">＋ Keyframe</button>
+        <button id="deleteKeyframe" type="button">− Keyframe</button>
+      </div>
+      <span>24 FPS</span>
+    </div>
+
+    <div class="timeline-track">
+      <div class="timeline-ruler">
+        <span>1</span><span>20</span><span>40</span>
+        <span>60</span><span>80</span><span>100</span>
+        <span>120</span>
+      </div>
+      <div class="keyframe-track" id="keyframeTrack" aria-label="Animation keyframes"></div>
+      <input type="range" id="timelineSlider" min="1" max="120" value="1">
+    </div>
+
+  </section>
+
+</main>
+
+<!-- LIBRARY SCREENS -->
+<main id="libraryScreen" class="screen library-screen">
+
+  <div class="library-heading">
+    <button class="back-btn" id="libraryBackBtn">← Home</button>
+    <h1 id="libraryTitle">Library</h1>
+    <p id="libraryDescription">Manage your creative resources.</p>
+  </div>
+
+  <div class="library-toolbar">
+    <input type="search" id="librarySearch" placeholder="Search library...">
+    <button id="libraryImportBtn">＋ Import</button>
+  </div>
+
+  <div id="libraryContent" class="library-content">
+    <div class="empty-state">
+      <span>▧</span>
+      <strong>Library is empty</strong>
+      <small>Import your files to start building your collection.</small>
+    </div>
+  </div>
+
+</main>
+
+<!-- SETTINGS SCREEN -->
+<main id="settingsScreen" class="screen settings-screen">
+
+  <button class="back-btn" id="settingsBackBtn">← Home</button>
+  <h1>Settings</h1>
+  <p>Customize your HEMANTA 3D NEXUS workspace.</p>
+
+  <div class="settings-card">
+    <h3>Application</h3>
+    <div class="setting-row">
+      <span>Application Name</span>
+      <strong>HEMANTA 3D NEXUS</strong>
+    </div>
+    <div class="setting-row">
+      <span>Version</span>
+      <strong>1.0.0</strong>
+    </div>
+    <div class="setting-row">
+      <span>Workspace</span>
+      <strong>Mobile 3D Studio</strong>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <h3>Performance</h3>
+    <label for="performanceMode">Performance Profile</label>
+    <select id="performanceMode">
+      <option value="low">Low - Mobile</option>
+      <option value="medium" selected>Balanced</option>
+      <option value="high">High Quality</option>
+    </select>
+  </div>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home">
+    <span>⌂</span><small>Home</small>
+  </button>
+  <button class="nav-item" data-page="editor">
+    <span>◈</span><small>Editor</small>
+  </button>
+  <button class="nav-item" data-page="characters">
+    <span>♟</span><small>Characters</small>
+  </button>
+  <button class="nav-item" data-page="assets">
+    <span>▧</span><small>Assets</small>
+  </button>
+  <button class="nav-item" data-page="settings">
+    <span>⚙</span><small>Settings</small>
+  </button>
+</nav>
+
+<!-- PROJECT DIALOG -->
+<div class="modal-backdrop" id="projectModal">
+  <div class="modal">
+    <div class="modal-heading">
+      <h2>New Project</h2>
+      <button id="closeProjectModal">×</button>
+    </div>
+    <label for="newProjectName">Project Name</label>
+    <input id="newProjectName" type="text" maxlength="60"
+      placeholder="My 3D Project">
+    <div class="modal-actions">
+      <button id="cancelProject">Cancel</button>
+      <button id="createProject" class="primary">Create Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- FILE INPUTS -->
+<input type="file" id="modelFileInput"
+  accept=".glb,.gltf,.obj,.fbx" hidden>
+
+<input type="file" id="projectFileInput"
+  accept=".json,.nexus" hidden>
+
+<input type="file" id="textureFileInput"
+  accept="image/*" hidden>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+
+<script src="js/app.js"></script>
+<script type="module" src="js/engine.js"></script>
+</body>
+</html>

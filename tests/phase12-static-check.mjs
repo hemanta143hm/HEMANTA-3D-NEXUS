@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const root = 'app/src/main/assets/studio';
+const engine = fs.readFileSync(`${root}/js/engine.js`, 'utf8');
+const app = fs.readFileSync(`${root}/js/app.js`, 'utf8');
+const html = fs.readFileSync(`${root}/index.html`, 'utf8');
+const css = fs.readFileSync(`${root}/css/style.css`, 'utf8');
+for (const token of ['WebGLRenderTarget', 'ShaderMaterial', 'postTarget', 'renderFrame', 'uBloom', 'uVignette', 'uChromatic', 'uGrain', 'colorspace_fragment']) assert.ok(engine.includes(token), `engine missing ${token}`);
+for (const token of ['fx: { ...postFX }', 'values.fx', 'syncPostFX()', 'renderFrame(performance.now())']) assert.ok(engine.includes(token), `engine integration missing ${token}`);
+for (const token of ['syncFxControls', 'applyFxSettings', 'fxCinematic', 'fxReset', 'fxBloom', 'fxEnabled']) assert.ok(app.includes(token), `app missing ${token}`);
+for (const token of ['data-panel="fx"', 'id="fxPanel"', 'id="fxBloom"', 'id="fxVignette"', 'id="fxSaturation"', 'id="fxContrast"', 'id="fxBrightness"', 'id="fxChromatic"', 'id="fxGrain"']) assert.ok(html.includes(token), `HTML missing ${token}`);
+assert.ok(css.includes('.nexus-fx-actions'), 'FX styling missing');
+console.log('Phase 12 static integration checks passed (24 assertions).');
